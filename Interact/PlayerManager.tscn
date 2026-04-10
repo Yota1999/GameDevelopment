@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3 uid="uid://bu0awvvw41270"]
+
+[ext_resource type="PackedScene" uid="uid://bnyel5sjfw53f" path="res://Player/player.tscn" id="2_kkr4x"]
+
+[sub_resource type="CSharpScript" id="CSharpScript_104pl"]
+script/source = "using Godot;
+using System;
+
+// SceneManager.cs
+public partial class PlayerManager : Node
+{
+    public static PlayerManager Instance { get; private set; }
+    public CharacterBody2D Player{ get; private set; }
+
+    public override void _Ready()
+    {
+        Instance = this;
+    }
+
+    public void RegisterPlayer(CharacterBody2D player)
+    {
+        Player = player;
+        Player.AddToGroup(\"player\");
+    }
+
+    public void UpdatePlayerPosition(Vector2 pos)
+    {
+        Player.GlobalPosition = pos;
+    }
+}
+"
+
+[node name="Node" type="Node"]
+script = SubResource("CSharpScript_104pl")
+
+[node name="Player" parent="." instance=ExtResource("2_kkr4x")]
