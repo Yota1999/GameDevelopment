@@ -1,0 +1,41 @@
+{
+  "Dialogues": [
+	{
+		"Id": "ShopManager_01_02",
+		"Participants": [
+			{
+				"Name": "Player",
+				"TexturePath": "res://assets/oldAssets/Player_avatar_right.png",
+				"Type": 0
+			},
+			{
+				"Name": "店长",
+				"TexturePath": "res://assets/Avatar/Npc/npc-0.0.0.png",
+				"Type": 1
+			},
+			{
+				"Name": "店长",
+				"TexturePath": "res://assets/Avatar/Npc/npc-0.0.1.png",
+				"Type": 2
+			}
+		],
+		"Lines": [
+			{
+				"SpeakerIndex": 2,
+				"Text": "嗨，你果然来了！欢迎光临。",
+				"ShowAvatar": true
+			},
+            {
+				"SpeakerIndex": 0,
+				"Text": "这里都卖了些什么？",
+				"ShowAvatar": true
+			},
+            {
+				"SpeakerIndex": 1,
+				"Text": "一些实用货，装备和武器什么的，你可以慢慢挑哦~亲",
+				"ShowAvatar": true
+			}
+        ]
+        }		
+    ]
+}

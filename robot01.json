@@ -1,0 +1,108 @@
+{
+  "Dialogues": [
+	{
+		"Id": "ShanHe_dialogue_01_01",
+		"Participants": [
+			{
+				"Name": "Player",
+				"TexturePath": "res://assets/oldAssets/Player_avatar_right.png",
+				"Type": 0
+			},
+			{
+				"Name": "???",
+				"TexturePath": "res://assets/Avatar/Npc/ROBOT-0.0.0.png",
+				"Type": 1
+			},
+			{
+				"Name": "杉河",
+				"TexturePath": "res://assets/Avatar/Npc/ROBOT-0.0.0.png",
+				"Type": 2
+			}
+		],
+		"Lines": [
+			{
+				"SpeakerIndex": 1,
+				"Text": "嗨，您好女士！我叫杉河，刚来到这里",
+				"ShowAvatar": true
+			},
+			{
+				"SpeakerIndex": 0,
+				"Text": "你是来这里旅游的吗",
+				"ShowAvatar": true
+			},
+			{
+				"SpeakerIndex": 2,
+				"Text": "是的，我很喜欢这样一个人到处旅行",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":2,
+				"Text":"小时候我的妈妈告诉这个世界有很多值得去看的东西；说等我长大了她就会带我到世界各地去旅行",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":2,
+				"Text":"说我长大了她就会带我到世界各地去旅行",
+				"ShowAvatar":true,
+				"Branches":[
+					{
+						"Text": "那你的妈妈呢？没有和你一起吗",
+						"NextDialogueId":"ask01-01"
+					}
+				]
+			}
+		]
+	},
+
+
+	{
+		"Id":"ask01-01",
+		"Participants": [
+			{
+				"Name": "Player",
+				"TexturePath": "res://assets/oldAssets/Player_avatar_right.png",
+				"Type": 0
+			},
+			{
+				"Name": "???",
+				"TexturePath": "res://assets/Avatar/Npc/ROBOT-0.0.0.png",
+				"Type": 1
+			},
+			{
+				"Name": "杉河",
+				"TexturePath": "res://assets/Avatar/Npc/ROBOT-0.0.0.png",
+				"Type": 2
+			}
+		],
+		"Lines":[
+			{
+				"SpeakerIndex":2,
+				"Text":"其他博士告诉我妈妈去了很远的地方旅行，于是前段时间我也开始了自己的旅行",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":2,
+				"Text":"也许有一天可以和她在世界的某一个地方见面，那时候一定会给她一个惊喜。",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":2,
+				"Text":"差点忘了，敢问女士您贵姓...",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":0,
+				"Text":"叫我{}就好了，很高兴认识你，杉河",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":2,
+				"Text":"很高兴认识您，女士",
+				"ShowAvatar":true
+			}
+		]
+	}
+
+	
+  ]
+}

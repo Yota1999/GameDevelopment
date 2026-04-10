@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3 uid="uid://sumngkw4ce3o"]
+
+[ext_resource type="Script" uid="uid://bw43t5hk0h8l8" path="res://scripts/Interact/Teleporter.cs" id="1_oaq37"]
+[ext_resource type="Texture2D" uid="uid://dcdskq7gumvu0" path="res://assets/closedScene/wall02.png" id="2_a08ya"]
+[ext_resource type="Texture2D" uid="uid://c56kvipyqgbu2" path="res://assets/oldAssets/gdb-keyboard-2.png" id="3_a08ya"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y3k46"]
+size = Vector2(13.9948, 19.3573)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a08ya"]
+atlas = ExtResource("3_a08ya")
+region = Rect2(64, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slv7q"]
+atlas = ExtResource("3_a08ya")
+region = Rect2(64, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jr7c1"]
+atlas = ExtResource("3_a08ya")
+region = Rect2(64, 304, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lbsp"]
+atlas = ExtResource("3_a08ya")
+region = Rect2(64, 416, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aiyfx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a08ya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slv7q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jr7c1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1lbsp")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="mansionGate" type="Area2D" node_paths=PackedStringArray("_iconShow")]
+script = ExtResource("1_oaq37")
+_path = "uid://b1lntetlhbv2g"
+EntryPoint = "GateEntry"
+_iconShow = NodePath("AnimatedSprite2D")
+metadata/_custom_type_script = "uid://bw43t5hk0h8l8"
+
+[node name="Wall02" type="Sprite2D" parent="."]
+texture = ExtResource("2_a08ya")
+region_enabled = true
+region_rect = Rect2(0, 96, 170, 160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+z_index = 1
+position = Vector2(-5.5, 4)
+scale = Vector2(7.64568, 7.64568)
+shape = SubResource("RectangleShape2D_y3k46")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -53)
+sprite_frames = SubResource("SpriteFrames_aiyfx")
+frame_progress = 0.886416

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cdkp2neni7j2"]
+
+[ext_resource type="Script" uid="uid://ct1868inp7imy" path="res://Inventory/Item.cs" id="1_ra848"]
+[ext_resource type="Texture2D" uid="uid://ckjurc8ellcjl" path="res://assets/Item/迅捷药水.png" id="2_icgd2"]
+
+[resource]
+script = ExtResource("1_ra848")
+name = "speed potion"
+number = 3
+des = "在接下来的15秒内获得25%速度加成"
+texture = ExtResource("2_icgd2")
+isCountAble = true
+metadata/_custom_type_script = "uid://ct1868inp7imy"

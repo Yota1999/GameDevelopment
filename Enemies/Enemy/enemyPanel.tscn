@@ -1,0 +1,79 @@
+[gd_scene load_steps=10 format=3 uid="uid://be31ne1bowlw3"]
+
+[ext_resource type="Texture2D" uid="uid://ygv8yk8gbxcq" path="res://assets/UIAssets/头像框纹理01.png" id="1_i2gcc"]
+[ext_resource type="Script" uid="uid://i68lsdppcvj1" path="res://Enemies/Enemy/EnemyPanel.cs" id="1_qwys8"]
+[ext_resource type="Texture2D" uid="uid://cdoko0d8omhtg" path="res://assets/oldAssets/char_blue_1.png" id="2_qwys8"]
+[ext_resource type="Texture2D" uid="uid://c2f2iiwsfs4c2" path="res://assets/UIAssets/血条纹理01.png" id="3_l2x6j"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q0q2a"]
+texture = ExtResource("1_i2gcc")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31ovv"]
+atlas = ExtResource("2_qwys8")
+region = Rect2(20.1594, 24, 14.029, 12.8209)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2vgg"]
+atlas = ExtResource("3_l2x6j")
+region = Rect2(14, 16, 166, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hrc4"]
+atlas = ExtResource("3_l2x6j")
+region = Rect2(16, 50, 162, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0q2a"]
+atlas = ExtResource("3_l2x6j")
+region = Rect2(16, 114, 162, 11)
+
+[node name="EnemyPanel" type="HBoxContainer" node_paths=PackedStringArray("_HealthBarBox", "_redHealthBar")]
+custom_minimum_size = Vector2(200, 140)
+offset_right = 359.0
+offset_bottom = 140.0
+scale = Vector2(1.385, 1.385)
+script = ExtResource("1_qwys8")
+_HealthBarBox = NodePath("HealthBar/HealthBarBox")
+_redHealthBar = NodePath("HealthBar/HealthBarBox/EasedHealthBar")
+
+[node name="Avatar" type="MarginContainer" parent="."]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+
+[node name="AvartarBox" type="PanelContainer" parent="Avatar"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_q0q2a")
+
+[node name="TextureRect" type="TextureRect" parent="Avatar/AvartarBox"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_31ovv")
+expand_mode = 2
+
+[node name="HealthBar" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_bottom = 10
+
+[node name="HealthBarBox" type="TextureProgressBar" parent="HealthBar"]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+max_value = 1.0
+step = 0.0
+value = 1.0
+texture_over = SubResource("AtlasTexture_h2vgg")
+texture_progress = SubResource("AtlasTexture_1hrc4")
+
+[node name="EasedHealthBar" type="TextureProgressBar" parent="HealthBar/HealthBarBox"]
+show_behind_parent = true
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+offset_right = 200.0
+offset_bottom = 50.0
+max_value = 1.0
+step = 0.0
+value = 1.0
+texture_progress = SubResource("AtlasTexture_q0q2a")

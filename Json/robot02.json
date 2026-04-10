@@ -1,0 +1,41 @@
+{
+  "Dialogues": [
+	{
+		"Id": "robot2_shop_01_01",
+		"Participants": [
+			{
+				"Name": "Player",
+				"TexturePath": "res://assets/oldAssets/Player_avatar_right.png",
+				"Type": 0
+			},
+			{
+				"Name": "清洁员",
+				"TexturePath": "res://assets/Avatar/Npc/ROBOT-0.0.0.png",
+				"Type": 1
+			},
+			{
+				"Name": "清洁员",
+				"TexturePath": "res://assets/Avatar/Npc/ROBOT-0.0.0.png",
+				"Type": 2
+			}
+		],
+		"Lines": [
+			{
+				"SpeakerIndex": 1,
+				"Text": "嗨，您好女士！欢迎光临",
+				"ShowAvatar": true
+			},
+			{
+				"SpeakerIndex": 0,
+				"Text": "您可以到处看看",
+				"ShowAvatar": true
+			}
+		]
+	}
+
+
+	
+
+	
+  ]
+}

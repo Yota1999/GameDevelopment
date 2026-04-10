@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://dothee8y2q6ke"]
+
+[ext_resource type="Texture2D" uid="uid://cab0pqbw06njc" path="res://assets/UIAssets/machineTexuture.png" id="1_aulru"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i102k"]
+texture = ExtResource("1_aulru")
+region_rect = Rect2(2, 2, 124, 60)
+
+[node name="machineMenu" type="Panel"]
+custom_minimum_size = Vector2(1800, 1000)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -895.0
+offset_top = -501.0
+offset_right = 905.0
+offset_bottom = 499.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.984585, 0.984585)
+theme_override_styles/panel = SubResource("StyleBoxTexture_i102k")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(1500, 800)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -900.0
+offset_top = -500.0
+offset_right = 900.0
+offset_bottom = 500.0
+grow_horizontal = 2
+grow_vertical = 2

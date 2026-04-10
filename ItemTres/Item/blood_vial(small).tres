@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cvnureqr78oro"]
+
+[ext_resource type="Script" uid="uid://ct1868inp7imy" path="res://Inventory/Item.cs" id="1_mmr7b"]
+[ext_resource type="Texture2D" uid="uid://dvy6ldrm6oob" path="res://assets/Item/血瓶(小).png" id="2_o5lbd"]
+
+[resource]
+script = ExtResource("1_mmr7b")
+name = "health potion(small)"
+number = 2
+des = "回复50点生命值"
+texture = ExtResource("2_o5lbd")
+isCountAble = true
+metadata/_custom_type_script = "uid://ct1868inp7imy"

@@ -1,0 +1,238 @@
+[gd_scene load_steps=15 format=3 uid="uid://ba0vkdfsf3u6q"]
+
+[ext_resource type="Script" uid="uid://bl6ho3hc7ykas" path="res://scripts/others/change_scene.cs" id="1_8vwjk"]
+[ext_resource type="Texture2D" uid="uid://bb1j6lnp136fx" path="res://assets/UIAssets/BeginningGameUI.png" id="2_ji7tn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_veibj"]
+atlas = ExtResource("2_ji7tn")
+region = Rect2(22, 5, 86, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dfn2q"]
+atlas = ExtResource("2_ji7tn")
+region = Rect2(22, 69, 86, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eltyt"]
+atlas = ExtResource("2_ji7tn")
+region = Rect2(22, 37, 86, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ji7tn"]
+atlas = ExtResource("2_ji7tn")
+region = Rect2(264, 2, 116, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jokva"]
+atlas = ExtResource("2_ji7tn")
+region = Rect2(263, 66, 116, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8npbg"]
+atlas = ExtResource("2_ji7tn")
+region = Rect2(263, 34, 116, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pw4mg"]
+atlas = ExtResource("2_ji7tn")
+region = Rect2(533, 5, 87, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bc22"]
+atlas = ExtResource("2_ji7tn")
+region = Rect2(533, 69, 87, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6m0ky"]
+atlas = ExtResource("2_ji7tn")
+region = Rect2(533, 37, 87, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yeefv"]
+atlas = ExtResource("2_ji7tn")
+region = Rect2(410, 2, 76, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sd0me"]
+atlas = ExtResource("2_ji7tn")
+region = Rect2(410, 66, 76, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhixw"]
+atlas = ExtResource("2_ji7tn")
+region = Rect2(410, 34, 76, 23)
+
+[node name="Control" type="Control" node_paths=PackedStringArray("Play", "Setting", "Credits", "Quit", "Back01", "Back02", "MainMenu", "SettingMenu", "CreditsMenu", "isFullScreen", "_colorRect")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8vwjk")
+Play = NodePath("MainContainer/Play")
+Setting = NodePath("MainContainer/Setting")
+Credits = NodePath("MainContainer/Credits")
+Quit = NodePath("MainContainer/Quit")
+Back01 = NodePath("SettingMenu/back01")
+Back02 = NodePath("CreditsMenu/back02")
+MainMenu = NodePath("MainContainer")
+SettingMenu = NodePath("SettingMenu")
+CreditsMenu = NodePath("CreditsMenu")
+isFullScreen = NodePath("SettingMenu/CheckBox")
+_colorRect = NodePath("ColorRect")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 500.0
+scale = Vector2(0.872029, 0.884302)
+theme_override_font_sizes/font_size = 300
+text = "Game Start"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingMenu" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 569.0
+offset_top = 365.0
+offset_right = 1069.0
+offset_bottom = 934.0
+theme_override_constants/separation = 18
+
+[node name="CheckBox" type="CheckBox" parent="SettingMenu"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 62
+text = "Full Screen"
+
+[node name="Label3" type="Label" parent="SettingMenu"]
+custom_minimum_size = Vector2(484, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Main Voice"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Main Voice" type="HSlider" parent="SettingMenu"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+
+[node name="Label2" type="Label" parent="SettingMenu"]
+custom_minimum_size = Vector2(484, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Music"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Music" type="HSlider" parent="SettingMenu"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+
+[node name="Label" type="Label" parent="SettingMenu"]
+custom_minimum_size = Vector2(484, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Sound Effects"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sound Effects" type="HSlider" parent="SettingMenu"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+
+[node name="back01" type="Button" parent="SettingMenu"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 60
+text = "Back"
+
+[node name="CreditsMenu" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 309.0
+offset_top = 475.0
+offset_right = 1309.0
+offset_bottom = 859.0
+theme_override_constants/separation = 70
+
+[node name="Label" type="Label" parent="CreditsMenu"]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "   Producer: 
+Yota"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="back02" type="Button" parent="CreditsMenu"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 60
+text = "Back"
+
+[node name="MainContainer" type="Node2D" parent="."]
+position = Vector2(-69, -12)
+
+[node name="Play" type="TextureButton" parent="MainContainer"]
+texture_filter = 1
+offset_left = 767.0
+offset_top = 493.0
+offset_right = 853.0
+offset_bottom = 513.0
+scale = Vector2(3, 3)
+texture_normal = SubResource("AtlasTexture_veibj")
+texture_pressed = SubResource("AtlasTexture_dfn2q")
+texture_hover = SubResource("AtlasTexture_eltyt")
+
+[node name="Setting" type="TextureButton" parent="MainContainer"]
+texture_filter = 1
+offset_left = 727.0
+offset_top = 601.0
+offset_right = 843.0
+offset_bottom = 624.0
+scale = Vector2(3, 3)
+texture_normal = SubResource("AtlasTexture_ji7tn")
+texture_pressed = SubResource("AtlasTexture_jokva")
+texture_hover = SubResource("AtlasTexture_8npbg")
+
+[node name="Credits" type="TextureButton" parent="MainContainer"]
+texture_filter = 1
+offset_left = 767.0
+offset_top = 718.0
+offset_right = 854.0
+offset_bottom = 738.0
+scale = Vector2(3, 3)
+texture_normal = SubResource("AtlasTexture_pw4mg")
+texture_pressed = SubResource("AtlasTexture_8bc22")
+texture_hover = SubResource("AtlasTexture_6m0ky")
+
+[node name="Quit" type="TextureButton" parent="MainContainer"]
+texture_filter = 1
+offset_left = 778.0
+offset_top = 826.0
+offset_right = 854.0
+offset_bottom = 849.0
+scale = Vector2(3, 3)
+texture_normal = SubResource("AtlasTexture_yeefv")
+texture_pressed = SubResource("AtlasTexture_sd0me")
+texture_hover = SubResource("AtlasTexture_jhixw")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = 200
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="SettingMenu/back01" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CreditsMenu/back02" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="MainContainer/Play" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="MainContainer/Setting" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="MainContainer/Credits" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="MainContainer/Quit" to="." method="_on_button_pressed"]

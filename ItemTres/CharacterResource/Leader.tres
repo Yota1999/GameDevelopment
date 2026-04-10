@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3 uid="uid://s47j03hiq1aq"]
+
+[ext_resource type="Script" uid="uid://cmnau6ajbgeok" path="res://scripts/Player1/CharacterData.cs" id="1_k68gw"]
+
+[resource]
+script = ExtResource("1_k68gw")
+Type = 1
+CharacterName = ""
+Description = ""
+BaseHealth = 0.0
+BaseAttack = 0.0
+BaseDefense = 0.0
+BaseMagic = 0.0
+BaseMagicResist = 0.0
+BaseSpeed = 0.0
+BaseJumpVelocity = 0.0
+HealthGrowth = 0.0
+AttackGrowth = 0.0
+DefenseGrowth = 0.0
+MagicGrowth = 0.0
+MagicResistGrowth = 0.0
+SkillIds = PackedStringArray()
+UltimateSkillId = ""
+SpriteFramesPath = ""
+AnimationPlayerPath = ""
+metadata/_custom_type_script = "uid://cmnau6ajbgeok"

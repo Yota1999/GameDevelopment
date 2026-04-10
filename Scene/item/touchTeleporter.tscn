@@ -1,0 +1,59 @@
+[gd_scene load_steps=9 format=3 uid="uid://h4oarlj207ng"]
+
+[ext_resource type="Script" uid="uid://dtt3htftkwhl" path="res://scripts/Interact/touchTeleporter.cs" id="1_dmq6k"]
+[ext_resource type="Texture2D" uid="uid://c56kvipyqgbu2" path="res://assets/oldAssets/gdb-keyboard-2.png" id="2_dmq6k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dvcrh"]
+size = Vector2(37, 61)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a08ya"]
+atlas = ExtResource("2_dmq6k")
+region = Rect2(64, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slv7q"]
+atlas = ExtResource("2_dmq6k")
+region = Rect2(64, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jr7c1"]
+atlas = ExtResource("2_dmq6k")
+region = Rect2(64, 304, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lbsp"]
+atlas = ExtResource("2_dmq6k")
+region = Rect2(64, 416, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dmq6k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a08ya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slv7q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jr7c1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1lbsp")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Teleporter" type="Area2D"]
+script = ExtResource("1_dmq6k")
+_path = "uid://bthm5nof70p7g"
+EntryPoint = "outSideEntry"
+metadata/_custom_type_script = "uid://bw43t5hk0h8l8"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 0.5)
+scale = Vector2(1, 1.43673)
+shape = SubResource("RectangleShape2D_dvcrh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(-1, -34)
+sprite_frames = SubResource("SpriteFrames_dmq6k")

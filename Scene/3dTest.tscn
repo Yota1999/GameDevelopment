@@ -1,0 +1,35 @@
+[gd_scene load_steps=8 format=3 uid="uid://by7ytj4wadt1c"]
+
+[ext_resource type="Texture2D" uid="uid://bqjajmoy64m3i" path="res://assets/closedScene/architecture/box _mesh_01.png" id="1_copp5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_amsc3"]
+albedo_texture = ExtResource("1_copp5")
+
+[sub_resource type="BoxMesh" id="BoxMesh_svr7m"]
+material = SubResource("StandardMaterial3D_amsc3")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_copp5"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_svr7m"]
+size = Vector2(2, 1)
+
+[sub_resource type="Skin" id="Skin_amsc3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ryixg"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020269, 0.177248, 0.822369)
+fov = 40.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0.489709, -0.971293)
+mesh = SubResource("BoxMesh_svr7m")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.654567, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_copp5")
+mesh = SubResource("PlaneMesh_svr7m")
+skin = SubResource("Skin_amsc3")
+surface_material_override/0 = SubResource("StandardMaterial3D_ryixg")

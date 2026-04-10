@@ -1,0 +1,127 @@
+[gd_scene load_steps=15 format=3 uid="uid://c1ov1fowd177v"]
+
+[ext_resource type="Script" uid="uid://j11lwt7j54pf" path="res://scripts/others/TreasureBox.cs" id="1_48avo"]
+[ext_resource type="Texture2D" uid="uid://cwsyulx6p83gk" path="res://assets/oldAssets/Treasure_Box.png" id="1_anpkc"]
+[ext_resource type="Texture2D" uid="uid://cux804ic80657" path="res://assets/oldAssets/UI符号.png" id="3_t6y3a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mi557"]
+atlas = ExtResource("1_anpkc")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5wsou"]
+atlas = ExtResource("1_anpkc")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6y3a"]
+atlas = ExtResource("1_anpkc")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v53a1"]
+atlas = ExtResource("1_anpkc")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sdqco"]
+atlas = ExtResource("1_anpkc")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olqo2"]
+atlas = ExtResource("1_anpkc")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3y1h5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mi557")
+}],
+"loop": true,
+"name": &"Close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5wsou")
+}],
+"loop": true,
+"name": &"Open",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6y3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v53a1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sdqco")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_olqo2")
+}],
+"loop": false,
+"name": &"WhileOpen",
+"speed": 7.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4cl41"]
+atlas = ExtResource("3_t6y3a")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwjep"]
+atlas = ExtResource("3_t6y3a")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_48avo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cl41")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwjep")
+}],
+"loop": true,
+"name": &"_icon",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_anpkc"]
+size = Vector2(27.5558, 17.381)
+
+[node name="TreasureBox" type="StaticBody2D" node_paths=PackedStringArray("_animatedSprite2D", "_box", "_icon")]
+collision_layer = 16
+collision_mask = 5
+script = ExtResource("1_48avo")
+_animatedSprite2D = NodePath("_openBox")
+_box = NodePath("Area2D")
+_icon = NodePath("_icon")
+
+[node name="_openBox" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_3y1h5")
+animation = &"Close"
+
+[node name="_icon" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -34)
+scale = Vector2(0.556987, 0.556987)
+sprite_frames = SubResource("SpriteFrames_48avo")
+animation = &"_icon"
+frame_progress = 0.0772748
+
+[node name="Label" type="Label" parent="_icon"]
+offset_left = -17.9537
+offset_top = -35.9075
+offset_right = 22.0463
+offset_bottom = -12.9075
+text = "open"
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(0, 4)
+collision_layer = 16
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 2.66118)
+scale = Vector2(2.03224, 2.03224)
+shape = SubResource("RectangleShape2D_anpkc")
+debug_color = Color(0.715231, 0.341952, 0.859875, 0.42)

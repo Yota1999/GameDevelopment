@@ -1,0 +1,163 @@
+[gd_scene load_steps=21 format=3 uid="uid://c6wtcmp46x70d"]
+
+[ext_resource type="Script" uid="uid://dah663i4glkag" path="res://scripts/Interact/dialogInteract.cs" id="1_uo3td"]
+[ext_resource type="Texture2D" uid="uid://fukl4wgnxiyw" path="res://assets/char/shopManager.png" id="2_fbx30"]
+[ext_resource type="Texture2D" uid="uid://c56kvipyqgbu2" path="res://assets/oldAssets/gdb-keyboard-2.png" id="3_30nr7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmbp7"]
+atlas = ExtResource("2_fbx30")
+region = Rect2(0, 0, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ccc6i"]
+atlas = ExtResource("2_fbx30")
+region = Rect2(128, 0, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6woi7"]
+atlas = ExtResource("2_fbx30")
+region = Rect2(256, 0, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gwak"]
+atlas = ExtResource("2_fbx30")
+region = Rect2(128, 0, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3ydc"]
+atlas = ExtResource("2_fbx30")
+region = Rect2(0, 0, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmis5"]
+atlas = ExtResource("2_fbx30")
+region = Rect2(0, 0, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_huvxc"]
+atlas = ExtResource("2_fbx30")
+region = Rect2(128, 0, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6yyv4"]
+atlas = ExtResource("2_fbx30")
+region = Rect2(0, 160, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1liht"]
+atlas = ExtResource("2_fbx30")
+region = Rect2(128, 160, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agoni"]
+atlas = ExtResource("2_fbx30")
+region = Rect2(0, 0, 128, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_51y5p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmbp7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ccc6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6woi7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gwak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3ydc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmis5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_huvxc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6yyv4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1liht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agoni")
+}],
+"loop": true,
+"name": &"IDLE",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rmx4i"]
+size = Vector2(45, 127)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a08ya"]
+atlas = ExtResource("3_30nr7")
+region = Rect2(64, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slv7q"]
+atlas = ExtResource("3_30nr7")
+region = Rect2(64, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jr7c1"]
+atlas = ExtResource("3_30nr7")
+region = Rect2(64, 304, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lbsp"]
+atlas = ExtResource("3_30nr7")
+region = Rect2(64, 416, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_irqnv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a08ya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slv7q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jr7c1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1lbsp")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="ShopManager" type="Area2D" node_paths=PackedStringArray("LeftPosition", "RightPosition", "_iconShow", "_startDialogue")]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_uo3td")
+LeftPosition = NodePath("LeftPosition")
+RightPosition = NodePath("RightPosition")
+_iconShow = NodePath("AnimatedSprite2D2")
+_dialogueId = "npc1_intro"
+_dialogueJsonPath = "res://Json/talk01.json"
+_startDialogue = NodePath("StartDialogue")
+_isDialogTarget = true
+metadata/_custom_type_script = "uid://dah663i4glkag"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.742575, 0.742575)
+sprite_frames = SubResource("SpriteFrames_51y5p")
+animation = &"IDLE"
+autoplay = "IDLE"
+frame_progress = 0.0135617
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 0.5)
+scale = Vector2(0.902813, 0.902813)
+shape = SubResource("RectangleShape2D_rmx4i")
+debug_color = Color(0, 0.644994, 0.26955, 0.42)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="."]
+position = Vector2(-4, -77)
+scale = Vector2(1.1345, 1.1345)
+sprite_frames = SubResource("SpriteFrames_irqnv")
+frame_progress = 0.631677
+
+[node name="LeftPosition" type="Marker2D" parent="."]
+position = Vector2(-60, 0)
+
+[node name="RightPosition" type="Marker2D" parent="."]
+position = Vector2(62, 0)
+
+[node name="StartDialogue" type="Timer" parent="."]
+one_shot = true

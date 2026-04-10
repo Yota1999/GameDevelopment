@@ -1,0 +1,263 @@
+{
+  "Dialogues": [
+	{
+		"Id": "npc1_intro",
+		"Participants": [
+			{
+				"Name": "Player",
+				"TexturePath": "res://assets/oldAssets/Player_avatar_right.png",
+				"Type": 0
+			},
+			{
+				"Name": "店长",
+				"TexturePath": "res://assets/Avatar/Npc/npc-0.0.0.png",
+				"Type": 1
+			},
+			{
+				"Name": "店长",
+				"TexturePath": "res://assets/Avatar/Npc/npc-0.0.1.png",
+				"Type": 2
+			}
+		],
+		"Lines": [
+			{
+				"SpeakerIndex": 1,
+				"Text": "啊啦，一副新面孔呢！",
+				"ShowAvatar": true
+			},
+			{
+				"SpeakerIndex": 0,
+				"Text": "你...你好",
+				"ShowAvatar": true
+			},
+			{
+				"SpeakerIndex": 2,
+				"Text": "哈哈哈，欢迎欢迎，很久没有新人来这里了，弄得这里死气沉沉的，我都快无聊死了",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":1,
+				"Text":"你有什么想要问的吗，小可爱？",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":0,
+				"Text":"小...小可爱？",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":2,
+				"Text":"啊哈哈，不好意思，不小心就...",
+				"ShowAvatar":true,
+				"Branches":[
+					{
+						"Text": "想获取关于纳米燃料的信息",
+						"NextDialogueId":"information_Info"
+					},
+					{
+						"Text": "想获取关于商店的信息",
+						"NextDialogueId":"shop_Info"
+					},
+					{
+						"Text": "这是什么地方?",
+						"NextDialogueId":"ask_Info"
+					}
+				]
+			}
+		]
+	},
+
+
+	{
+		"Id":"information_Info",
+		"Participants": [
+			{
+				"Name": "Player",
+				"TexturePath": "res://assets/oldAssets/Player_avatar_right.png",
+				"Type": 0
+			},
+			{
+				"Name": "店长",
+				"TexturePath": "res://assets/Avatar/Npc/npc-0.0.0.png",
+				"Type": 1
+			},
+			{
+				"Name": "店长",
+				"TexturePath": "res://assets/Avatar/Npc/npc-0.0.1.png",
+				"Type": 2
+			}
+		],
+		"Lines":[
+			{
+				"SpeakerIndex":1,
+				"Text":"那是一种前不久新型的人工合成燃料，我之前通过小道消息了解到了这种燃料具有极高的利用率",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":1,
+				"Text":"大概率会成为未来的最重要的能源之一",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":1,
+				"Text":"据说利用率可以达到99.7%，真是惊人",
+				"ShowAvatar":true,
+				"Branches":[
+					{
+						"Text": "那你知道怎么获取吗？",
+						"NextDialogueId":"information_2_Info",
+						"JsonPath":"res://Json/talk01.json"
+						
+					},
+					{
+						"Text": "这种燃料可以买到吗？",
+						"NextDialogueId":"information_3_Info",
+						"JsonPath":"res://Json/talk01.json"
+					}
+				]
+			}
+		]
+	},
+
+	
+	{
+		"Id":"shop_Info",
+		"Participants": [
+			{
+				"Name": "Player",
+				"TexturePath": "res://assets/oldAssets/Player_avatar_right.png",
+				"Type": 0
+			},
+			{
+				"Name": "店长",
+				"TexturePath": "res://assets/Avatar/Npc/npc-0.0.0.png",
+				"Type": 1
+			},
+			{
+				"Name": "店长",
+				"TexturePath": "res://assets/Avatar/Npc/npc-0.0.1.png",
+				"Type": 2
+			}
+		],
+		"Lines":[
+			{
+				"SpeakerIndex":2,
+				"Text":"那你就问对人了，亲爱的",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":1,
+				"Text":"正好我经营着一家玩具店，你如果感兴趣的话，随时来窜门...说不定会有你想要的东西哦~",
+				"ShowAvatar":true
+			}
+		]
+	},
+
+
+	{
+		"Id":"information_2_Info",
+		"Participants": [
+			{
+				"Name": "Player",
+				"TexturePath": "res://assets/oldAssets/Player_avatar_right.png",
+				"Type": 0
+			},
+			{
+				"Name": "店长",
+				"TexturePath": "res://assets/Avatar/Npc/npc-0.0.0.png",
+				"Type": 1
+			},
+			{
+				"Name": "店长",
+				"TexturePath": "res://assets/Avatar/Npc/npc-0.0.1.png",
+				"Type": 2
+			}
+		],
+		"Lines":[
+			{
+				"SpeakerIndex":2,
+				"Text":"我也是道听途说而已哦，亲爱的。",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":1,
+				"Text":"这种燃料现在还并没有在市场上流通。",
+				"ShowAvatar":true
+			}
+		]
+	},
+
+
+	{
+		"Id":"information_3_Info",
+		"Participants": [
+			{
+				"Name": "Player",
+				"TexturePath": "res://assets/oldAssets/Player_avatar_right.png",
+				"Type": 0
+			},
+			{
+				"Name": "店长",
+				"TexturePath": "res://assets/Avatar/Npc/npc-0.0.0.png",
+				"Type": 1
+			},
+			{
+				"Name": "店长",
+				"TexturePath": "res://assets/Avatar/Npc/npc-0.0.1.png",
+				"Type": 2
+			}
+		],
+		"Lines":[
+			{
+				"SpeakerIndex":1,
+				"Text":"这我可不太清不哦，亲爱的",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":2,
+				"Text":"如果有其他的问题的话，随时问我",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":0,
+				"Text":"好的，非常感谢",
+				"ShowAvatar":true
+			}
+
+		]
+	},
+
+	{
+		"Id":"ask_Info",
+		"Participants": [
+			{
+				"Name": "Player",
+				"TexturePath": "res://assets/oldAssets/Player_avatar_right.png",
+				"Type": 0
+			},
+			{
+				"Name": "店长",
+				"TexturePath": "res://assets/Avatar/Npc/npc-0.0.0.png",
+				"Type": 1
+			},
+			{
+				"Name": "店长",
+				"TexturePath": "res://assets/Avatar/Npc/npc-0.0.1.png",
+				"Type": 2
+			}
+		],
+		"Lines":[
+			{
+				"SpeakerIndex":1,
+				"Text":"啊...这里啊，这里是一字街，一个被无上权力和富裕唾弃的地方",
+				"ShowAvatar":true
+			},
+			{
+				"SpeakerIndex":2,
+				"Text":"这里大部分都是穷人...当然我也差不多了啦哈哈哈",
+				"ShowAvatar":true
+			}
+		]
+	}
+  ]
+}

@@ -1,0 +1,622 @@
+[gd_scene load_steps=23 format=3 uid="uid://cvn2pwxoj8fij"]
+
+[ext_resource type="Script" uid="uid://b1mk7gl4aphbv" path="res://scripts/NPC/dialogInteract_Robot2.cs" id="1_kt7al"]
+[ext_resource type="Script" uid="uid://w7q8yghrtglt" path="res://scripts/NPC/NpcRobot02Moving.cs" id="1_n3ue8"]
+[ext_resource type="Texture2D" uid="uid://dqjtclunhmpt8" path="res://assets/char/NPC/npc_robot2.png" id="2_kt7al"]
+[ext_resource type="Texture2D" uid="uid://c56kvipyqgbu2" path="res://assets/oldAssets/gdb-keyboard-2.png" id="3_yyo3t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a08ya"]
+atlas = ExtResource("3_yyo3t")
+region = Rect2(64, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slv7q"]
+atlas = ExtResource("3_yyo3t")
+region = Rect2(64, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jr7c1"]
+atlas = ExtResource("3_yyo3t")
+region = Rect2(64, 304, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lbsp"]
+atlas = ExtResource("3_yyo3t")
+region = Rect2(64, 416, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_05xyj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a08ya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slv7q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jr7c1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1lbsp")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yyo3t"]
+size = Vector2(27, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kt7al"]
+size = Vector2(24, 69)
+
+[sub_resource type="Animation" id="Animation_e13p2"]
+resource_name = "AfterSeeOppDir"
+length = 2.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_kt7al")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.133333, 0.2, 0.366667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 4]
+}
+
+[sub_resource type="Animation" id="Animation_05xyj"]
+resource_name = "Clean"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_kt7al")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0333333, 0.133333, 0.233333, 0.333333, 0.433333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [17, 18, 19, 20, 21]
+}
+
+[sub_resource type="Animation" id="Animation_kdqi7"]
+resource_name = "CleanToWalk"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_kt7al")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.0915934, 0.233333, 0.333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [16, 14, 13, 1]
+}
+
+[sub_resource type="Animation" id="Animation_kt7al"]
+resource_name = "IDLE"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_kt7al")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.266667, 0.4, 0.533333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 2, 1]
+}
+
+[sub_resource type="Animation" id="Animation_nnoi0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_kt7al")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_7156b"]
+resource_name = "seeBack"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_kt7al")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0333333, 0.166667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [4, 3, 2]
+}
+
+[sub_resource type="Animation" id="Animation_2uel7"]
+resource_name = "seeOppDir"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_kt7al")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0333333, 0.166667, 0.266667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 3, 4]
+}
+
+[sub_resource type="Animation" id="Animation_yyo3t"]
+resource_name = "Turn_clean"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_kt7al")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.233333, 0.366667, 0.466667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 13, 14, 15, 16]
+}
+
+[sub_resource type="Animation" id="Animation_n3ue8"]
+resource_name = "WALK"
+length = 0.7
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_kt7al")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.233333, 0.366667, 0.5, 0.633333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [7, 8, 9, 10, 11, 12]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n3ue8"]
+_data = {
+&"AfterSeeRight": SubResource("Animation_e13p2"),
+&"Clean": SubResource("Animation_05xyj"),
+&"CleanToWalk": SubResource("Animation_kdqi7"),
+&"IDLE": SubResource("Animation_kt7al"),
+&"RESET": SubResource("Animation_nnoi0"),
+&"SEELEFT": SubResource("Animation_7156b"),
+&"SEERIGHT": SubResource("Animation_2uel7"),
+&"TurnToClean": SubResource("Animation_yyo3t"),
+&"Walk": SubResource("Animation_n3ue8")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n3ue8"]
+size = Vector2(11.638, 7.34443)
+
+[node name="NpcRobot02Moving" type="CharacterBody2D" node_paths=PackedStringArray("_sprite", "_graphics", "_rayCast", "_animationPlay")]
+script = ExtResource("1_n3ue8")
+_sprite = NodePath("Sprite2D")
+_graphics = NodePath("grapics")
+_rayCast = NodePath("grapics/RayCast2D")
+_animationPlay = NodePath("dialogInteract_Robot2/AnimationPlayer")
+
+[node name="grapics" type="Node2D" parent="."]
+
+[node name="RayCast2D" type="RayCast2D" parent="grapics"]
+position = Vector2(-8, 32)
+rotation = 1.5708
+scale = Vector2(1.24119, 0.954904)
+target_position = Vector2(0, 35)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, 0)
+texture = ExtResource("2_kt7al")
+hframes = 5
+vframes = 5
+
+[node name="Icon" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1, -36)
+scale = Vector2(1.1345, 1.1345)
+sprite_frames = SubResource("SpriteFrames_05xyj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(1, 32)
+shape = SubResource("RectangleShape2D_yyo3t")
+disabled = true
+
+[node name="dialogInteract_Robot2" type="Area2D" parent="." node_paths=PackedStringArray("_interactCollisionShape", "LeftPosition", "RightPosition", "_iconShow", "_startDialogue", "_animationPlayer", "_seePlayer", "_checkPlayerPosition", "_continuousCheckTimer", "_waitBeforeTurnTimer", "RestTimer", "WorkingTimer", "CleanTimer", "StopWalkTimer")]
+script = ExtResource("1_kt7al")
+_interactCollisionShape = NodePath("interact")
+LeftPosition = NodePath("LeftPosition")
+RightPosition = NodePath("RightPosition")
+_iconShow = NodePath("../Icon")
+_dialogueId = "robot2_shop_01_01"
+_dialogueJsonPath = "res://Json/robot02.json"
+_startDialogue = NodePath("StartDialogue")
+_animationPlayer = NodePath("AnimationPlayer")
+_seePlayer = NodePath("SeePlayer")
+_checkPlayerPosition = NodePath("checkPlayerPosition")
+_continuousCheckTimer = NodePath("continuousCheckTimer")
+_waitBeforeTurnTimer = NodePath("WaitBeforeTurnTimer")
+RestTimer = NodePath("RestTimer")
+WorkingTimer = NodePath("WorkingTimer")
+CleanTimer = NodePath("CleanTimer")
+StopWalkTimer = NodePath("StopWalkTimer")
+_isDialogTarget = true
+metadata/_custom_type_script = "uid://b1mk7gl4aphbv"
+
+[node name="interact" type="CollisionShape2D" parent="dialogInteract_Robot2"]
+position = Vector2(0, 32)
+scale = Vector2(1.16716, 1)
+shape = SubResource("RectangleShape2D_kt7al")
+debug_color = Color(0, 0.633804, 0.436324, 0.42)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="dialogInteract_Robot2"]
+libraries = {
+&"": SubResource("AnimationLibrary_n3ue8")
+}
+
+[node name="SeePlayer" type="Area2D" parent="dialogInteract_Robot2"]
+position = Vector2(-2.38419e-07, 0)
+scale = Vector2(1.22014, 1.26324)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dialogInteract_Robot2/SeePlayer"]
+position = Vector2(2.05173e-06, 19.5925)
+scale = Vector2(10, 9)
+shape = SubResource("RectangleShape2D_n3ue8")
+
+[node name="LeftPosition" type="Marker2D" parent="dialogInteract_Robot2"]
+position = Vector2(-50, 4)
+
+[node name="RightPosition" type="Marker2D" parent="dialogInteract_Robot2"]
+position = Vector2(45, 4)
+
+[node name="StartDialogue" type="Timer" parent="dialogInteract_Robot2"]
+one_shot = true
+
+[node name="checkPlayerPosition" type="Timer" parent="dialogInteract_Robot2"]
+wait_time = 0.5
+one_shot = true
+
+[node name="continuousCheckTimer" type="Timer" parent="dialogInteract_Robot2"]
+wait_time = 0.5
+
+[node name="WaitBeforeTurnTimer" type="Timer" parent="dialogInteract_Robot2"]
+wait_time = 0.5
+one_shot = true
+
+[node name="RestTimer" type="Timer" parent="dialogInteract_Robot2"]
+wait_time = 22.0
+one_shot = true
+
+[node name="WorkingTimer" type="Timer" parent="dialogInteract_Robot2"]
+wait_time = 5.0
+one_shot = true
+
+[node name="CleanTimer" type="Timer" parent="dialogInteract_Robot2"]
+wait_time = 2.0
+one_shot = true
+
+[node name="StopWalkTimer" type="Timer" parent="dialogInteract_Robot2"]
+wait_time = 2.0
+one_shot = true

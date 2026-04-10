@@ -1,0 +1,166 @@
+[gd_scene load_steps=8 format=3 uid="uid://41hgnwpb7ms6"]
+
+[ext_resource type="Script" uid="uid://bc5wxvmk6fe7i" path="res://scripts/others/DialogUi.cs" id="1_8vfbh"]
+[ext_resource type="Texture2D" uid="uid://b5c3qmnp1n77u" path="res://assets/oldAssets/Player_avatar_right.png" id="1_nb1jv"]
+[ext_resource type="Texture2D" uid="uid://cux804ic80657" path="res://assets/oldAssets/UI符号.png" id="2_irpbm"]
+[ext_resource type="Texture2D" uid="uid://4gg68tfqvpb7" path="res://assets/Avatar/Npc/npc-0.0.0.png" id="3_8vfbh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_irpbm"]
+atlas = ExtResource("2_irpbm")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vfbh"]
+atlas = ExtResource("2_irpbm")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wpu17"]
+animations = [{
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_irpbm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vfbh")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}]
+
+[node name="DialogUI" type="CanvasLayer" node_paths=PackedStringArray("_speakerName_Left", "_speakerName_Right", "_speakerPortrait_Left", "_speakerPortrait_right", "_dialogContent", "_icon", "BranchOption", "_branchButton1", "_branchButton2", "_branchButton3")]
+script = ExtResource("1_8vfbh")
+_speakerName_Left = NodePath("Panel/H/V1/PlayerName")
+_speakerName_Right = NodePath("Panel/H/V2/NPCName")
+_speakerPortrait_Left = NodePath("PlayerAvatar")
+_speakerPortrait_right = NodePath("NpcAvatar")
+_dialogContent = NodePath("Panel/H/V3/DialogContent")
+_icon = NodePath("Panel/H/V3/icon")
+BranchOption = NodePath("dialogBranch")
+_branchButton1 = NodePath("dialogBranch/MarginContainer/VBoxContainer/Button")
+_branchButton2 = NodePath("dialogBranch/MarginContainer/VBoxContainer/Button2")
+_branchButton3 = NodePath("dialogBranch/MarginContainer/VBoxContainer/Button3")
+
+[node name="PlayerAvatar" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(150, 300)
+offset_left = -2.0
+offset_top = 173.0
+offset_right = 148.0
+offset_bottom = 473.0
+scale = Vector2(3, 3)
+texture = ExtResource("1_nb1jv")
+expand_mode = 4
+
+[node name="NpcAvatar" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(150, 300)
+offset_left = 1288.0
+offset_top = 235.0
+offset_right = 1588.0
+offset_bottom = 535.0
+scale = Vector2(3, 2.91)
+texture = ExtResource("3_8vfbh")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Panel" type="Panel" parent="."]
+layout_direction = 2
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -892.0
+offset_top = -389.0
+offset_right = 259.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1.52233, 1.51869)
+
+[node name="H" type="HBoxContainer" parent="Panel"]
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.5
+offset_top = -230.0
+offset_right = 237.5
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.922228, 0.962295)
+
+[node name="V1" type="VBoxContainer" parent="Panel/H"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="PlayerName" type="Label" parent="Panel/H/V1"]
+texture_filter = 2
+layout_mode = 2
+text = "Name"
+horizontal_alignment = 1
+
+[node name="V3" type="VBoxContainer" parent="Panel/H"]
+layout_mode = 2
+
+[node name="DialogContent" type="Label" parent="Panel/H/V3"]
+texture_filter = 2
+custom_minimum_size = Vector2(800, 180)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "dialog content"
+autowrap_mode = 3
+
+[node name="icon" type="AnimatedSprite2D" parent="Panel/H/V3"]
+position = Vector2(706.838, 217.189)
+sprite_frames = SubResource("SpriteFrames_wpu17")
+animation = &"jump"
+frame_progress = 0.797495
+
+[node name="V2" type="VBoxContainer" parent="Panel/H"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="NPCName" type="Label" parent="Panel/H/V2"]
+texture_filter = 2
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="dialogBranch" type="Panel" parent="."]
+z_index = 100
+layout_direction = 2
+offset_left = 25.0
+offset_top = 617.0
+offset_right = 325.0
+offset_bottom = 1017.0
+
+[node name="MarginContainer" type="MarginContainer" parent="dialogBranch"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+offset_right = 300.0
+offset_bottom = 120.07
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="dialogBranch/MarginContainer"]
+custom_minimum_size = Vector2(200, 500)
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Button" type="Button" parent="dialogBranch/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+text = "01"
+
+[node name="Button2" type="Button" parent="dialogBranch/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+text = "01"
+
+[node name="Button3" type="Button" parent="dialogBranch/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+text = "01"

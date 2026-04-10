@@ -1,0 +1,210 @@
+[gd_scene load_steps=29 format=3 uid="uid://be0tiykgairtb"]
+
+[ext_resource type="Texture2D" uid="uid://cflitni7wkesw" path="res://assets/closedScene/architecture/mansion02_inside.png" id="1_fy7g6"]
+[ext_resource type="Script" uid="uid://cpm5v5vlfqfkd" path="res://scripts/scene/InsideHouse01.cs" id="1_ivl5i"]
+[ext_resource type="Texture2D" uid="uid://chnk0312mcrbp" path="res://assets/closedScene/architecture/mansion02_inside_blackPart.png" id="3_gihue"]
+[ext_resource type="PackedScene" uid="uid://h4oarlj207ng" path="res://Scene/item/touchTeleporter.tscn" id="3_x2jyu"]
+[ext_resource type="PackedScene" uid="uid://bnyel5sjfw53f" path="res://Player/player.tscn" id="4_6txrt"]
+[ext_resource type="Script" uid="uid://dmrfxqleysqvw" path="res://scripts/Interact/EntryPoint.cs" id="4_gihue"]
+[ext_resource type="Texture2D" uid="uid://b6bs2m0bstsic" path="res://assets/closedScene/mansion02_inside_stair.png" id="4_xv2jl"]
+[ext_resource type="Texture2D" uid="uid://c28qdml2p55h5" path="res://assets/char/other/bubu/bubuShou01.png" id="5_vo3ty"]
+[ext_resource type="PackedScene" uid="uid://d24ey5a6qfdd7" path="res://Scene/NPC/pantiesbubu01.tscn" id="6_nx12g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nx12g"]
+atlas = ExtResource("5_vo3ty")
+region = Rect2(0, 0, 57, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_esrha"]
+atlas = ExtResource("5_vo3ty")
+region = Rect2(57, 0, 57, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60gau"]
+atlas = ExtResource("5_vo3ty")
+region = Rect2(114, 0, 57, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmn2x"]
+atlas = ExtResource("5_vo3ty")
+region = Rect2(171, 0, 57, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgo0u"]
+atlas = ExtResource("5_vo3ty")
+region = Rect2(0, 42, 57, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3phe"]
+atlas = ExtResource("5_vo3ty")
+region = Rect2(57, 42, 57, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_racla"]
+atlas = ExtResource("5_vo3ty")
+region = Rect2(114, 42, 57, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnhv3"]
+atlas = ExtResource("5_vo3ty")
+region = Rect2(171, 42, 57, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j260h"]
+atlas = ExtResource("5_vo3ty")
+region = Rect2(0, 84, 57, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66nnk"]
+atlas = ExtResource("5_vo3ty")
+region = Rect2(57, 84, 57, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ggpq"]
+atlas = ExtResource("5_vo3ty")
+region = Rect2(114, 84, 57, 42)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xv2jl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nx12g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_esrha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60gau")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmn2x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bgo0u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r3phe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_racla")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nnhv3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j260h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_66nnk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ggpq")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nx12g"]
+size = Vector2(409, 148)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yw0ve"]
+size = Vector2(764, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x2jyu"]
+size = Vector2(20, 274)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6txrt"]
+size = Vector2(684, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ivl5i"]
+size = Vector2(20, 126)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gihue"]
+size = Vector2(99, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xv2jl"]
+size = Vector2(20, 168)
+
+[node name="InsideHouse01" type="Node2D" node_paths=PackedStringArray("_player")]
+script = ExtResource("1_ivl5i")
+_player = NodePath("Player")
+metadata/_edit_vertical_guides_ = [450.0, -450.0]
+metadata/_edit_horizontal_guides_ = [-199.0]
+
+[node name="mainSpirte" type="Sprite2D" parent="."]
+texture = ExtResource("1_fy7g6")
+
+[node name="black" type="Sprite2D" parent="."]
+z_index = 200
+texture = ExtResource("3_gihue")
+
+[node name="stair" type="Sprite2D" parent="."]
+z_index = 199
+position = Vector2(302, 84)
+texture = ExtResource("4_xv2jl")
+
+[node name="bubu" type="Node" parent="."]
+
+[node name="bubu01" type="AnimatedSprite2D" parent="bubu"]
+position = Vector2(148, -94)
+sprite_frames = SubResource("SpriteFrames_xv2jl")
+animation = &"sleep"
+autoplay = "sleep"
+frame_progress = 0.713958
+
+[node name="Pantiesbubu" parent="bubu" node_paths=PackedStringArray("_seePlayer") instance=ExtResource("6_nx12g")]
+position = Vector2(-26, 50)
+scale = Vector2(0.833134, 0.833134)
+_seePlayer = NodePath("seePlayer")
+
+[node name="seePlayer" type="Area2D" parent="bubu/Pantiesbubu"]
+position = Vector2(25.206, 3.60086)
+scale = Vector2(1.42544, 2.138)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bubu/Pantiesbubu/seePlayer"]
+position = Vector2(-0.5, -6)
+shape = SubResource("RectangleShape2D_nx12g")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+z_index = 201
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-24, 145)
+shape = SubResource("RectangleShape2D_yw0ve")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(347, 18)
+shape = SubResource("RectangleShape2D_x2jyu")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(15, -113)
+shape = SubResource("RectangleShape2D_6txrt")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-317, -56)
+shape = SubResource("RectangleShape2D_ivl5i")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-356.5, -3)
+shape = SubResource("RectangleShape2D_gihue")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-396, 71)
+shape = SubResource("RectangleShape2D_xv2jl")
+
+[node name="teleporterMarked2d" type="Node" parent="."]
+
+[node name="InsideHouse01EntryPoint" type="Marker2D" parent="teleporterMarked2d"]
+position = Vector2(-300, 70)
+script = ExtResource("4_gihue")
+metadata/_custom_type_script = "uid://dmrfxqleysqvw"
+
+[node name="Teleporter" parent="." instance=ExtResource("3_x2jyu")]
+z_index = 201
+position = Vector2(-385, 70)
+scale = Vector2(0.153933, 0.910909)
+EntryPoint = "OutsideHouse01EntryPoint"
+
+[node name="Player" parent="." instance=ExtResource("4_6txrt")]
+position = Vector2(-702, -11)
+scale = Vector2(1.26224, 1.26224)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(1.58458, -35.6509)
+zoom = Vector2(4, 4)
+limit_left = -400
+limit_top = -200
+limit_right = 450

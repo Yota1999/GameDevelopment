@@ -1,0 +1,71 @@
+[gd_scene load_steps=12 format=3 uid="uid://sxkgfrkxwk4t"]
+
+[ext_resource type="Script" uid="uid://dnndm46aw7euk" path="res://scripts/Interact/MachineMenu.cs" id="1_dy4g5"]
+[ext_resource type="Texture2D" uid="uid://dsxhy5oq0xhmu" path="res://assets/closedScene/LAMEN02.png" id="1_wxaex"]
+[ext_resource type="PackedScene" uid="uid://dothee8y2q6ke" path="res://machineMenu.tscn" id="3_dy4g5"]
+[ext_resource type="Texture2D" uid="uid://c56kvipyqgbu2" path="res://assets/oldAssets/gdb-keyboard-2.png" id="4_njxjp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7msrb"]
+atlas = ExtResource("1_wxaex")
+region = Rect2(342, 159, 83, 129)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7msrb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a08ya"]
+atlas = ExtResource("4_njxjp")
+region = Rect2(64, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slv7q"]
+atlas = ExtResource("4_njxjp")
+region = Rect2(64, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jr7c1"]
+atlas = ExtResource("4_njxjp")
+region = Rect2(64, 304, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lbsp"]
+atlas = ExtResource("4_njxjp")
+region = Rect2(64, 416, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_svjic"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a08ya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slv7q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jr7c1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1lbsp")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Node2D" type="Area2D" node_paths=PackedStringArray("_iconShow", "machineMenu")]
+script = ExtResource("1_dy4g5")
+_iconShow = NodePath("AnimatedSprite2D")
+machineMenu = NodePath("CanvasLayer/machineMenu")
+metadata/_custom_type_script = "uid://dk4qnefhpmj0"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_7msrb")
+
+[node name="machineShape" type="CollisionShape2D" parent="."]
+scale = Vector2(3.90229, 5.94545)
+shape = SubResource("RectangleShape2D_7msrb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -53)
+scale = Vector2(1.00862, 1)
+sprite_frames = SubResource("SpriteFrames_svjic")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="machineMenu" parent="CanvasLayer" instance=ExtResource("3_dy4g5")]
+visible = false

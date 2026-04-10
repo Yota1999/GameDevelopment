@@ -1,0 +1,67 @@
+[gd_scene load_steps=11 format=3 uid="uid://tllgg8uxx5xf"]
+
+[ext_resource type="Script" uid="uid://d1y6tp3fklqmk" path="res://scripts/Component/HealthComponent.cs" id="1_3o1wj"]
+[ext_resource type="Script" uid="uid://mgx6gqu4nn3x" path="res://testScene/TestPlayer.cs" id="1_pan7s"]
+[ext_resource type="Texture2D" uid="uid://va1nooq5gr40" path="res://assets/char/NPC/npc_robot.png" id="2_tt8s0"]
+[ext_resource type="PackedScene" uid="uid://dy2syupoy1tkt" path="res://testScene/TestStatusPanel.tscn" id="4_0euvp"]
+[ext_resource type="Script" uid="uid://ci1qnfj7y7p3v" path="res://scripts/Component/HitBoxComponent.cs" id="4_tt8s0"]
+[ext_resource type="Script" uid="uid://blxmoj1ik3pgd" path="res://scripts/Component/HurtBoxComponent.cs" id="5_6tjno"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tjno"]
+atlas = ExtResource("2_tt8s0")
+region = Rect2(16, 16, 128, 112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hidk7"]
+size = Vector2(30, 47)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6tjno"]
+size = Vector2(59, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0euvp"]
+size = Vector2(30, 44)
+
+[node name="Player1" type="CharacterBody2D"]
+position = Vector2(0, -1)
+script = ExtResource("1_pan7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_6tjno")
+
+[node name="MainCollisionShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, 11.5)
+shape = SubResource("RectangleShape2D_hidk7")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("1_3o1wj")
+metadata/_custom_type_script = "uid://d1y6tp3fklqmk"
+
+[node name="StatusPanel" parent="." instance=ExtResource("4_0euvp")]
+offset_left = -70.0
+offset_top = -80.0
+offset_right = 289.0
+offset_bottom = 60.0
+scale = Vector2(0.402906, 0.402906)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HitBoxComponent" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("4_tt8s0")
+metadata/_custom_type_script = "uid://ci1qnfj7y7p3v"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBoxComponent"]
+position = Vector2(44, 9)
+shape = SubResource("RectangleShape2D_6tjno")
+debug_color = Color(0.960389, 0, 0.516305, 0.42)
+
+[node name="HurtBoxComponent" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_6tjno")
+metadata/_custom_type_script = "uid://blxmoj1ik3pgd"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponent"]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_0euvp")
+debug_color = Color(0, 0.645693, 0.254417, 0.42)

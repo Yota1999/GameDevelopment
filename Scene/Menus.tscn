@@ -1,0 +1,299 @@
+[gd_scene load_steps=12 format=3 uid="uid://bubxcu0xvhthx"]
+
+[ext_resource type="Script" uid="uid://cq1kjs1vbqqbv" path="res://scripts/others/Menus.cs" id="1_2ty71"]
+[ext_resource type="Texture2D" uid="uid://dll04n46dnxew" path="res://assets/oldAssets/UI符号02.png" id="2_1qvf3"]
+[ext_resource type="Texture2D" uid="uid://ryxhfctwx7jf" path="res://assets/UIAssets/背包背景纹理.png" id="3_aixlg"]
+
+[sub_resource type="Theme" id="Theme_aixlg"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ybkmn"]
+texture = ExtResource("3_aixlg")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qibj8"]
+texture = ExtResource("3_aixlg")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.813258, 0.813258, 0.813258, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c7ktd"]
+texture = ExtResource("3_aixlg")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aixlg"]
+texture = ExtResource("3_aixlg")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ctc5d"]
+texture = ExtResource("3_aixlg")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mkd2q"]
+texture = ExtResource("3_aixlg")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ml7yp"]
+texture = ExtResource("3_aixlg")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[node name="Menus" type="CanvasLayer" node_paths=PackedStringArray("_headOptions", "_mainOptions", "_setting", "_BackLogoButton", "_reset", "_settingButton", "_backToMenuButton", "_backToTitleButton", "_quitGame", "_BackToTitleConfirmUI", "_yesButton01", "_noButton01", "_QuitConfirmUI", "_yesButton02", "_noButton02")]
+layer = 2
+script = ExtResource("1_2ty71")
+_headOptions = NodePath("Panel/VBoxContainer/Head Options")
+_mainOptions = NodePath("Panel/VBoxContainer/Main Option")
+_setting = NodePath("Panel/Setting")
+_BackLogoButton = NodePath("Panel/VBoxContainer/Head Options/HBoxContainer/BackLogo")
+_reset = NodePath("Panel/VBoxContainer/Head Options/HBoxContainer/Default")
+_settingButton = NodePath("Panel/VBoxContainer/Head Options/HBoxContainer/Setting")
+_backToMenuButton = NodePath("Panel/Setting/Setting/Back To Menu")
+_backToTitleButton = NodePath("Panel/Setting/Setting/Back To Title")
+_quitGame = NodePath("Panel/Setting/Setting/Quit Game")
+_BackToTitleConfirmUI = NodePath("Panel/BackToTitle confirm")
+_yesButton01 = NodePath("Panel/BackToTitle confirm/HBoxContainer02/Yes")
+_noButton01 = NodePath("Panel/BackToTitle confirm/HBoxContainer02/No")
+_QuitConfirmUI = NodePath("Panel/Quit confirm")
+_yesButton02 = NodePath("Panel/Quit confirm/HBoxContainer02/Yes")
+_noButton02 = NodePath("Panel/Quit confirm/HBoxContainer02/No")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.995807, 0.999859)
+theme = SubResource("Theme_aixlg")
+theme_override_styles/panel = SubResource("StyleBoxTexture_ybkmn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.870686, 0.870686)
+
+[node name="Head Options" type="MarginContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/Head Options"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_constants/separation = 63
+
+[node name="BackLogo" type="TextureButton" parent="Panel/VBoxContainer/Head Options/HBoxContainer"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+texture_normal = ExtResource("2_1qvf3")
+
+[node name="Equipment" type="Button" parent="Panel/VBoxContainer/Head Options/HBoxContainer"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover = SubResource("StyleBoxTexture_qibj8")
+theme_override_styles/normal = SubResource("StyleBoxTexture_c7ktd")
+text = "Equipment"
+
+[node name="Prop" type="Button" parent="Panel/VBoxContainer/Head Options/HBoxContainer"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover = SubResource("StyleBoxTexture_qibj8")
+theme_override_styles/normal = SubResource("StyleBoxTexture_aixlg")
+text = "Prop
+"
+
+[node name="Condition" type="Button" parent="Panel/VBoxContainer/Head Options/HBoxContainer"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover = SubResource("StyleBoxTexture_qibj8")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ctc5d")
+text = "Condition"
+
+[node name="Default" type="Button" parent="Panel/VBoxContainer/Head Options/HBoxContainer"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover = SubResource("StyleBoxTexture_qibj8")
+theme_override_styles/normal = SubResource("StyleBoxTexture_mkd2q")
+text = "Reset(Test!!!)"
+
+[node name="Setting" type="Button" parent="Panel/VBoxContainer/Head Options/HBoxContainer"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover = SubResource("StyleBoxTexture_qibj8")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ml7yp")
+text = "Setting"
+
+[node name="Main Option" type="MarginContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/Main Option"]
+custom_minimum_size = Vector2(0, 920)
+layout_mode = 2
+
+[node name="Setting" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+offset_left = 518.173
+offset_top = 137.019
+offset_right = 1078.18
+offset_bottom = 897.019
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Setting" type="VBoxContainer" parent="Panel/Setting"]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Back To Menu" type="Button" parent="Panel/Setting/Setting"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Back To Menu"
+
+[node name="Default" type="Button" parent="Panel/Setting/Setting"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Default"
+
+[node name="Setting" type="Button" parent="Panel/Setting/Setting"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Setting"
+
+[node name="Back To Title" type="Button" parent="Panel/Setting/Setting"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Back To Title"
+
+[node name="Quit Game" type="Button" parent="Panel/Setting/Setting"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Quit Game"
+
+[node name="Quit confirm" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+offset_left = 469.971
+offset_top = 404.057
+offset_right = 1126.97
+offset_bottom = 704.057
+
+[node name="HBoxContainer01" type="HBoxContainer" parent="Panel/Quit confirm"]
+custom_minimum_size = Vector2(600, 100)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/Quit confirm/HBoxContainer01"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Label" type="Label" parent="Panel/Quit confirm/HBoxContainer01/MarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Are You Sure To Quit the Game?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer02" type="HBoxContainer" parent="Panel/Quit confirm"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 200
+
+[node name="No" type="Button" parent="Panel/Quit confirm/HBoxContainer02"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "No"
+
+[node name="Yes" type="Button" parent="Panel/Quit confirm/HBoxContainer02"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "Yes
+"
+
+[node name="BackToTitle confirm" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+offset_left = 469.971
+offset_top = 404.057
+offset_right = 1126.97
+offset_bottom = 704.057
+
+[node name="HBoxContainer01" type="HBoxContainer" parent="Panel/BackToTitle confirm"]
+custom_minimum_size = Vector2(600, 100)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/BackToTitle confirm/HBoxContainer01"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Label" type="Label" parent="Panel/BackToTitle confirm/HBoxContainer01/MarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Are You Sure Back To The Title?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer02" type="HBoxContainer" parent="Panel/BackToTitle confirm"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 200
+
+[node name="No" type="Button" parent="Panel/BackToTitle confirm/HBoxContainer02"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "No"
+
+[node name="Yes" type="Button" parent="Panel/BackToTitle confirm/HBoxContainer02"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "Yes
+"

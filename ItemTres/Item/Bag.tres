@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Inventory" load_steps=2 format=3 uid="uid://bukyw7q5gjgg7"]
+
+[ext_resource type="Script" uid="uid://b2kcwhuu7lsux" path="res://Inventory/Inventory.cs" id="1_0y46k"]
+
+[resource]
+script = ExtResource("1_0y46k")
+Items = Array[Resource]([null, null, null, null, null, null, null, null, null, null])
+Name = "Bag"
+metadata/_custom_type_script = "uid://b2kcwhuu7lsux"
